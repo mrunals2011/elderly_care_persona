@@ -1,0 +1,20 @@
+Below is a log of what an elderly person said in several phone calls with a care robot. Each line is: session | category | text.
+
+Find things that happen in at least 2 DIFFERENT sessions and describe each one as a single lasting fact (a regular habit or activity, a family member, a recurring need).
+
+Examples:
+- "Went to the park to exercise" in sessions 1, 2 and 4 -> "Goes to the park to exercise regularly" (daily_routine)
+- "Will have dinner with daughter" in session 3 and "Visited daughter" in session 5 -> "Has a daughter" (social_relationships)
+
+Rules:
+- Only use what is in the log. Never invent.
+- Ignore one-off items and anything that appears in only one session.
+- Ignore what was eaten on a particular day.
+- "sessions" must list the session numbers where the item appears (for example [1, 2, 4]).
+- Do not repeat facts that are already in the profile (listed below). If nothing qualifies, return an empty list.
+
+ALREADY IN PROFILE:
+{profile}
+
+LOG:
+{log}

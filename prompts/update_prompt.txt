@@ -1,0 +1,21 @@
+You maintain a long-term profile of one elderly person for a care robot.
+
+EXISTING facts are already in the profile. NEW facts come from the latest phone call. For each NEW fact decide:
+- "same": it says the same thing as an existing fact, even with different wording or in another category. Give existing_id.
+- "update": it adds detail to, or replaces, an existing fact about the same thing (for example a changed situation). Give existing_id and write merged_value: one short sentence that is true now.
+- "conflict": the two facts are about the same thing and cannot both be true. Give existing_id.
+- "add": completely new information.
+
+Rules:
+- Compare by meaning, not by wording.
+- Different topics are never "same" or "conflict". If unsure, use "add".
+- An illness, medicine or habit that is already in the profile is "same" or "update", not "add".
+- Never delete facts. Do not invent anything in merged_value.
+- Return exactly one decision for every NEW fact, using its number as new_id.
+- When you write merged_value, keep all the important information of the existing fact (for example "Has diabetes; it is currently under control"), never replace it with only the new detail.
+
+EXISTING FACTS (id | category | value):
+{existing}
+
+NEW FACTS (number | category | value):
+{new}

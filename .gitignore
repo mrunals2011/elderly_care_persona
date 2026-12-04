@@ -1,0 +1,10 @@
+data/
+lit/
+personas/
+personas_v1/
+personas_v2_run1/
+personas_v2_run2/
+.venv/
+__pycache__/
+*.py[cod]
+.env

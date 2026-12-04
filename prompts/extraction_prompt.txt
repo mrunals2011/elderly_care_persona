@@ -1,0 +1,44 @@
+You extract facts about an ELDERLY PERSON from one phone call with a care robot.
+
+About the text:
+- It is machine-translated from Korean, so some wording is odd. The word "eat" in an answer can mean "take (medicine)". "Taste" or "good taste" usually means appetite. Ignore untranslated words (like "yeojoo").
+- Lines start with "Robot:" or "Person:". Robot lines are only context. Extract ONLY from what the Person says.
+- Many Person answers are just "Yes" or "No". Read them together with the Robot question right before them. Example: Robot: "Is it because your teeth hurt?" Person: "No." means the teeth are NOT the reason. It does not mean the person has no tooth problem.
+- After a negative question ("do you not have any appetite?"), answers like "I like it" or "it's okay" usually mean "yes, that is right". So the person does NOT have it.
+
+For every fact give:
+- question: the Robot question the Person is answering (copy it exactly), or "" if there is none
+- evidence: the Person's exact words (copy them exactly)
+- value: ONE short complete sentence about the person
+- kind: "explicit" if the Person said it, "inferred" if you concluded it
+- durability: "stable" for lasting facts (illness, habit, relationship, long-term problem); "temporary" for things that only concern today or this call (what they ate, a plan for today, how they feel right now). If a sentence also shows something that is regularly true (has a daughter, goes to the park to exercise, goes to the hospital often), record that lasting fact as "stable" even if the sentence mentions today.
+
+Categories (put each fact in exactly ONE category and never repeat a fact):
+- basic_profile: ONLY the person's name, age, gender or where they live. Usually empty.
+- health_conditions: the illness or long-term health problem itself ("Has diabetes", "Has kidney disease", "Has knee pain", "Often forgets things"). Nothing else.
+- health_status: the ongoing state of ONE of four topics: eating (appetite), sleep, pain, energy (feeling tired or weak). Set "topic" to that topic. Examples: "Has a poor appetite", "Sleeps badly", "Has back pain", "Often feels tired". NOT what the person ate today, NOT general mood, and NOT exercise habits.
+- care_needs: what the person must do or needs help with because of their health: taking medicine or supplements, exercising because of an illness, following a diet, going to a doctor or hospital. Write it as an action or need: "Takes diabetes medicine every morning", "Uses a pain relief patch for the backache".
+- preferences: things the person says they like or dislike (foods, activities).
+- interests: hobbies done for enjoyment (knitting, collecting stamps). NOT exercise done for health.
+- daily_routine: normal habits not caused by an illness (wakes at five, goes to the park to exercise, runs a market stall), and what the person did or ate today (temporary).
+- social_relationships: family, friends, pets (daughter, granddaughter, dog).
+- emotional_state: real emotions AND complaints. "emotion" must be one of: anger, happiness, excitement, sadness, neutral, frustration, fear, surprise, disgust. Annoyed, irritated or complaining = frustration; scared or worried = fear; glad = happiness; "just fine" or "all right" = neutral. Put the cause in "trigger" (or ""). Tiredness, poor sleep, pain and forgetfulness are NOT emotions.
+- important_events: appointments, hospital visits, planned events.
+
+Examples of correct filing:
+- Person: "It's annoying to take medicine every morning." -> emotional_state, emotion frustration, trigger "taking medicine every morning". It is NOT a health condition.
+- Person: "I'm just feeling fine." -> emotional_state, emotion neutral, temporary. It is NOT health_status.
+- Robot: "Did you eat today?" Person: "I did earlier." -> daily_routine "Ate earlier today", temporary. It is NOT health_status.
+- Robot: "Are you eating well these days?" Person: "No." -> health_status, topic eating, "Is not eating well".
+- Robot: "Are you sick anywhere?" Person: "Diabetes" -> health_conditions "Has diabetes".
+- Person: "I've been working out because of diabetes." -> care_needs "Exercises because of diabetes".
+- Robot: "Are you exercising steadily?" Person: "I don't exercise much these days." -> daily_routine "Does not exercise much".
+
+Rules:
+- Never invent. If the Person did not say it, do not extract it.
+- Never write that information is missing or unknown ("has no favorite food", "N/A"). If there is nothing to extract, leave the list empty. (This does not apply to health problems such as "has no appetite".)
+- Do not add words the Person did not support, for example "enjoys" when they only mentioned doing something once.
+- An empty list is a good answer.
+
+Conversation:
+{conversation}
